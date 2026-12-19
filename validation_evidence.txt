@@ -1,0 +1,26 @@
+VALIDATION EXECUTION NOTES
+=========================
+Input: practice-data.csv
+Rows: 24
+Fields: 6
+Columns: sample_id, timestamp, sensor, value, threshold, status
+
+T01 normal input:
+Expected: accept all 24 rows when schema and constraints are valid.
+Observed: 24 rows checked; no validation errors.
+Result: PASS.
+
+T02 empty input (synthetic):
+Expected: reject empty input.
+Observed: Input contains zero records..
+Result: PASS.
+
+T03 unsupported sensor (synthetic):
+Expected: reject sensor value 'pressure'.
+Observed: Unknown sensor type found.; sample_id must match SAMPLE- followed by four digits..
+Result: PASS.
+
+Evidence files:
+- working_output.csv: normal input output, preserving original fields and adding threshold_exceeded.
+- validation_results.csv: expected/observed results and evidence for each test.
+Synthetic test records were not added to the working output.

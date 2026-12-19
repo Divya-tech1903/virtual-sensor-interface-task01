@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input (supplied practice-data.csv),Accept 24 records; all required fields and documented constraints valid.,24 records checked; no validation errors.,PASS,working_output.csv contains all 24 input records plus threshold_exceeded; source file preserved.
+T02,Missing or empty input (synthetic test),Reject empty input and report zero records.,Input contains zero records.,PASS,Synthetic empty dataframe created from practice-data.csv; no source rows changed.
+T03,Constraint violation (synthetic test),Reject unsupported sensor name 'pressure'.,Unknown sensor type found.; sample_id must match SAMPLE- followed by four digits.,PASS,Synthetic SAMPLE-TEST1 record used only for validation; not added to working_output.csv.
